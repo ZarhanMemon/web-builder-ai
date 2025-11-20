@@ -1,0 +1,264 @@
+/* Reset and sensible box-sizing for predictable sizing across elements */
+*,
+*::before,
+*::after{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body{
+  overflow-x: hidden;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+html{
+  overflow-x: hidden;
+}
+
+:root {
+  /* Core Backgrounds */
+  --color-bg: hsl(240, 6%, 5%);        /* Deep black background */
+  --color-secondary: hsl(240, 6%, 8%); /* Slightly lighter black */
+  --color-tertiary: hsl(240, 6%, 12%); /* Cards, panels, modals */
+
+  /* Text */
+  --color-text: hsl(0, 0%, 98%);       /* Main text */
+  --color-text-desc: #b3b3b3;  /* Muted text */
+  --color-text-dim: hsl(0, 0%, 50%);   /* Disabled/placeholder text */
+
+  /* Borders & Dividers */
+  --color-border: hsl(240, 6%, 20%);
+  --color-border-subtle: hsl(240, 6%, 15%);
+
+  /* Accents */
+  --color-accent: #9933ff;  /* Primary accent (modern purple) */
+  --color-accent-hover: hsl(270, 100%, 65%);
+
+  /* State Colors */
+  --color-success: hsl(145, 60%, 45%); /* Green for success */
+  --color-error: hsl(0, 70%, 55%);     /* Red for errors */
+  --color-warning: hsl(40, 100%, 55%); /* Yellow for warnings */
+  --color-info: hsl(210, 100%, 60%);   /* Blue for info messages */
+
+  /* Overlays */
+  --color-overlay: hsla(240, 6%, 5%, 0.7);  /* For modals & menus */
+
+  /* Shadows */
+  --shadow-low: 0 2px 6px hsla(0, 0%, 0%, 0.5);
+  --shadow-mid: 0 4px 12px hsla(0, 0%, 0%, 0.6);
+  --shadow-high: 0 8px 24px hsla(0, 0%, 0%, 0.7);
+
+  /* Interactive */
+  --color-hover: hsl(240, 6%, 15%);
+  --color-active: hsl(240, 6%, 18%);
+  --color-focus-ring: hsl(270, 100%, 65%);
+}
+
+.nav{
+  /* Fallback/layout styles for the navbar in case Tailwind utilities are not available.
+     Tailwind classes are still used in JSX; these rules provide the same behavior
+     and responsive fallbacks. */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 120px;
+  height: 70px;
+  border-bottom: 1px solid var(--color-border);
+  background-color: transparent; /* keep transparent by default */
+}
+
+.logo h3{
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.icons{
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.icon{
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: .18s transform, .18s background-color;
+  border: 1px solid var(--color-border);
+}
+
+.icon:hover{
+  background-color: var(--color-hover);
+  transform: translateY(-1px);
+}
+
+/* Make icons accessible via keyboard. Prefer using <button> or add tabindex in JSX. */
+.icon:focus{
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.container{
+  /* Adjust container height to account for the navbar (70px). */
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 8vh;
+  padding: 10px;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px){
+  .nav{
+    padding: 0 16px;
+    height: 64px;
+  }
+  .container{ padding-top: 8vh; }
+}
+
+.inputBox{
+  display: flex;
+  position: relative;
+  background-color: var(--color-secondary);
+  border: 1px solid var(--color-border);
+  margin-top: 28px;
+  margin-bottom: 10vh;
+  width: min(96%, 900px);
+  border-radius: 10px;
+  min-height: fit-content;
+}
+
+.inputBox textarea{
+  background-color: transparent;
+  flex: 1;
+  border-radius: 10px;
+  border: 0;
+  padding: 10px 15px;
+  padding-bottom: 0px;
+  outline: 0;
+  height: 100%;
+  min-height: 20vh;
+}
+
+.inputBox .sendIcon{
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  cursor: pointer;
+}
+
+.preview{
+  background-color: var(--color-secondary);
+  width: 90vw;
+  height: 70vh;
+  max-height: 80vh;
+  margin-top: 24px;
+  margin-bottom: 24px;
+  border-radius: 15px;
+  
+}
+
+.preview .header{
+  background-color: var(--color-tertiary);
+  border-radius: 15px 15px 0 0;
+  padding: 0.5rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.preview{
+  overflow: hidden;
+}
+
+.preview iframe{
+  height: 100%;
+  width: 100%;
+  border: 0;
+  overflow: auto;
+}
+
+/* Device frame wrapper (used by modal preview). Make responsive so small screens show full-width */
+.device-frame{
+  width: 100%;
+  max-width: 1200px;
+  height: 100%;
+  display: block;
+}
+
+/* Mobile-specific adjustments */
+@media (max-width: 1024px){
+  .nav{ padding: 0 24px; }
+  .container{ padding-top: 6vh; }
+  .inputBox{ width: min(96%, 720px); }
+  .preview{ height: 60vh; max-height: 70vh; }
+  .preview .header{ padding: 0.5rem 0.75rem; }
+  .modelBox{ padding: 8px 12px; }
+}
+
+@media (max-width: 768px){
+  .nav{ padding: 0 12px; height: 64px; }
+  .logo h3{ font-size: 20px; }
+  .inputBox{ width: 96%; margin-top: 18px; }
+  .inputBox textarea{ min-height: 18vh; }
+  .preview{ width: 96vw; height: auto; min-height: 50vh; }
+  .preview iframe{ min-height: 50vh; }
+  .preview .header .icons{ width: 100%; display: flex; justify-content: flex-end; gap: 0.5rem; }
+  .modelBox{ width: calc(100% - 24px); max-width: 900px; border-radius: 12px; overflow: hidden; }
+  .modelCon{ padding: 12px; }
+  .device-frame{ width: 100%; height: calc(60vh); }
+}
+
+@media (max-width: 420px){
+  .logo h3{ font-size: 18px; }
+  .inputBox textarea{ min-height: 16vh; font-size: 14px; }
+  .sendIcon{ right: 10px; bottom: 10px; }
+  .preview{ width: 98vw; margin-top: 16px; margin-bottom: 16px; }
+  .device-frame{ height: calc(55vh); }
+  .icons .icon{ padding: 6px; border-radius: 8px; }
+}
+
+.modelCon{
+  position: fixed;
+  width: 100vw;
+  min-height: 100vh;
+  background-color: var(--color-overlay);
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  overflow-y: scroll;
+}
+
+.modelBox{
+  width: 100%;
+  height: 100%;
+  background-color: white;
+}
+
+.modelBox .header{
+  border-bottom: 1px solid #ccc;
+  background-color: #efeeee;
+  padding: 3px;
+}
+
+.modelCon .icons .icon:hover{
+  transform: scale(1);
+  background-color: transparent !important;
+}
+
+.newTabIframe{
+  height: calc(100vh - 70px);
+  background-color: white;
+}
